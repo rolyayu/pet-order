@@ -1,0 +1,9 @@
+.idea
+avro-schema
+configs
+**/.gitignore
+**/.gitattributes
+**/.idea
+**/.mvn
+**/mvnw
+**/mvnw.cmd
