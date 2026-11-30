@@ -131,9 +131,10 @@ services:
       - microservice_net
 
   config-service:
+    build:
+      context: ./config-service
     profiles:
       - "docker"
-    image: config-service:0.0.1
     container_name: config-service
     ports:
       - "8888:8888"
@@ -141,7 +142,8 @@ services:
       - microservice_net
 
   gateway-service:
-    image: gateway:0.0.1
+    build:
+      context: ./gateway
     profiles:
       - "docker"
     environment:
@@ -154,7 +156,8 @@ services:
       - microservice_net
 
   order-service:
-    image: order-service:0.0.1
+    build:
+      context: ./order-service
     profiles:
       - "docker"
     environment:
