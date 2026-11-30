@@ -2,9 +2,9 @@ package org.rolyayu.orderservice.orders;
 
 import lombok.RequiredArgsConstructor;
 import org.apache.kafka.clients.admin.NewTopic;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.KafkaHeaders;
+import org.springframework.kafka.support.SendResult;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,6 +12,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 
 @RestController
 @RequiredArgsConstructor
@@ -28,11 +32,14 @@ public class OrderController {
     }
 
     @PostMapping
-    public String sendOrder(@RequestBody Order order) {
+    public String sendOrder(@RequestBody Order order) throws ExecutionException, InterruptedException {
+        String key = UUID.randomUUID().toString();
         Message<Order> orderMessage = MessageBuilder.withPayload(order)
                 .setHeader(KafkaHeaders.TOPIC,orderTopic.name())
+                .setHeader(KafkaHeaders.KEY,key)
                 .build();
-        kafkaTemplate.send(orderMessage);
-        return String.valueOf(order.getId());
+        CompletableFuture<SendResult<String, Order>> send = kafkaTemplate.send(orderMessage);
+        send.get();
+        return key;
     }
 }
