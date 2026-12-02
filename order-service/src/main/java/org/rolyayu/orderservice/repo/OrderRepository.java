@@ -1,0 +1,9 @@
+package org.rolyayu.orderservice.repo;
+
+import org.rolyayu.orderservice.domain.Order;
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface OrderRepository extends CrudRepository<Order, String> {
+}
