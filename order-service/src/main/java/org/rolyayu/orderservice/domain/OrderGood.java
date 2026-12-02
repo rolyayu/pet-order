@@ -1,0 +1,17 @@
+package org.rolyayu.orderservice.domain;
+
+import jakarta.persistence.Embeddable;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+@Embeddable
+public class OrderGood {
+    private String art;
+
+    private int quantity;
+}
