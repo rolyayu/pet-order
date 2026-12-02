@@ -7,3 +7,4 @@ configs
 **/.mvn
 **/mvnw
 **/mvnw.cmd
+**/target
