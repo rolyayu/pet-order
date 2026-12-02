@@ -1,4 +1,4 @@
-package org.rolyayu.orderservice.kafka;
+package org.rolyayu.orderservice.config;
 
 import org.apache.kafka.clients.admin.NewTopic;
 import org.apache.kafka.common.config.TopicConfig;
