@@ -4,14 +4,18 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.admin.NewTopic;
 import org.rolyayu.orderservice.domain.Order;
+import org.rolyayu.orderservice.domain.OrderStatus;
 import org.rolyayu.orderservice.mapper.OrderMapper;
 import org.rolyayu.orderservice.orders.OrderCreatedEvent;
+import org.rolyayu.orderservice.orders.OrderUpdatedEvent;
 import org.rolyayu.orderservice.repo.OrderRepository;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Slf4j
 @Service
@@ -35,6 +39,34 @@ public class OrderService {
             template.send(message);
             return saved.getId();
         } catch (Exception e) {
+            log.info("Cannot save order due to exception", e);
+            throw new RuntimeException("Unable to save order due to exception",e);
+        }
+    }
+
+    public Order updateOrder(Order order) {
+        try {
+            Order found = repository.findById(order.getId())
+                    .orElseThrow(() -> new IllegalArgumentException("Order with id " + order.getId() + " not found"));
+            if (List.of(OrderStatus.SUCCESS,OrderStatus.IN_PROGRESS).contains(found.getStatus())) {
+                throw new IllegalStateException("Unable update order with statuses SUCCESS and IN_PROGRESS");
+            }
+            if (!order.getUserEmail().equals(found.getUserEmail())) {
+                throw new IllegalAccessException("User " + order.getUserEmail() + " cannot update order " + order.getId());
+            }
+            found.setGoods(order.getGoods());
+            found.setStatus(OrderStatus.CREATED);
+            Order saved = repository.save(found);
+            OrderUpdatedEvent orderUpdateEvent = mapper.mapOrderToUpdatedEvent(saved);
+            Message<OrderUpdatedEvent> message = MessageBuilder.withPayload(orderUpdateEvent)
+                    .setHeader(KafkaHeaders.TOPIC, orderTopic.name())
+                    .setHeader(KafkaHeaders.KEY, saved.getId())
+                    .build();
+            log.info("Sending OrderUpdatedEvent for order {}...", saved.getId());
+            template.send(message);
+            return saved;
+        } catch (Exception e) {
+            log.info("Cannot update order due to exception", e);
             throw new RuntimeException("Unable to save order due to exception",e);
         }
     }
