@@ -6,6 +6,7 @@ import org.rolyayu.orderservice.domain.OrderStatus;
 import org.rolyayu.orderservice.dto.AlterOrderDto;
 import org.rolyayu.orderservice.orders.Good;
 import org.rolyayu.orderservice.orders.OrderCreatedEvent;
+import org.rolyayu.orderservice.orders.OrderUpdatedEvent;
 import org.springframework.stereotype.Service;
 
 import java.util.Set;
@@ -31,6 +32,19 @@ public class OrderMapper {
         event.setId(order.getId());
         event.setCreatedAt(order.getCreatedAt());
         event.setStatus(order.getStatus().toString());
+        event.setEmail(order.getUserEmail());
+        event.setGoods(order.getGoods().stream().map(orderGood -> {
+            Good good = new Good();
+            good.setGoodArt(orderGood.getArt());
+            good.setQuantity(orderGood.getQuantity());
+            return good;
+        }).collect(Collectors.toList()));
+        return event;
+    }
+
+    public OrderUpdatedEvent mapOrderToUpdatedEvent(Order order) {
+        OrderUpdatedEvent event = new OrderUpdatedEvent();
+        event.setId(order.getId());
         event.setEmail(order.getUserEmail());
         event.setGoods(order.getGoods().stream().map(orderGood -> {
             Good good = new Good();
