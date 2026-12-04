@@ -2,7 +2,7 @@ package org.rolyayu.orderservice.controllers;
 
 import lombok.RequiredArgsConstructor;
 import org.rolyayu.orderservice.domain.Order;
-import org.rolyayu.orderservice.dto.CreateOrderDto;
+import org.rolyayu.orderservice.dto.AlterOrderDto;
 import org.rolyayu.orderservice.mapper.OrderMapper;
 import org.rolyayu.orderservice.service.OrderService;
 import org.springframework.http.HttpStatus;
@@ -24,9 +24,9 @@ public class OrderController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     //TODO get Email from requesting users
-    public String sendOrder(@RequestBody CreateOrderDto dto) {
+    public String sendOrder(@RequestBody AlterOrderDto dto) {
         String email = "ranton497@gmail.com";
-        Order order = mapper.mapCreateDtoToOrder(dto);
+        Order order = mapper.mapAlterDtoToOrder(dto);
         order.setUserEmail(email);
         return service.saveOrder(order);
     }

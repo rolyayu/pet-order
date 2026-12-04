@@ -3,7 +3,7 @@ package org.rolyayu.orderservice.mapper;
 import org.rolyayu.orderservice.domain.Order;
 import org.rolyayu.orderservice.domain.OrderGood;
 import org.rolyayu.orderservice.domain.OrderStatus;
-import org.rolyayu.orderservice.dto.CreateOrderDto;
+import org.rolyayu.orderservice.dto.AlterOrderDto;
 import org.rolyayu.orderservice.orders.Good;
 import org.rolyayu.orderservice.orders.OrderCreatedEvent;
 import org.springframework.stereotype.Service;
@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 
 @Service
 public class OrderMapper {
-    public Order mapCreateDtoToOrder(CreateOrderDto dto) {
+    public Order mapAlterDtoToOrder(AlterOrderDto dto) {
         Order order = new Order();
         order.setStatus(OrderStatus.CREATED);
         Set<OrderGood> orderGoods = dto.getGoods().stream().map(good -> {
