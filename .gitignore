@@ -8,3 +8,4 @@ configs
 **/mvnw
 **/mvnw.cmd
 **/target
+**/*.iml
