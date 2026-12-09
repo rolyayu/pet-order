@@ -1,6 +1,7 @@
 package org.rolyayu.orderservice.controllers;
 
 import lombok.RequiredArgsConstructor;
+import org.rolyayu.orderservice.base.annotations.CurrentUserEmail;
 import org.rolyayu.orderservice.domain.Order;
 import org.rolyayu.orderservice.dto.AlterOrderDto;
 import org.rolyayu.orderservice.mapper.OrderMapper;
@@ -25,19 +26,16 @@ public class OrderController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    //TODO get Email from requesting users
-    public String sendOrder(@RequestBody AlterOrderDto dto) {
-        String email = "ranton497@gmail.com";
+    public String sendOrder(@RequestBody AlterOrderDto dto, @CurrentUserEmail String email) {
         Order order = mapper.mapAlterDtoToOrder(dto);
         order.setUserEmail(email);
         return service.saveOrder(order);
     }
 
     @PutMapping("/order/{id}")
-    //TODO get Email from requesting users
     public Order updateOrder(@PathVariable("id") String orderId,
-                             @RequestBody AlterOrderDto dto) {
-        String email = "ranton497@gmail.com";
+                             @RequestBody AlterOrderDto dto,
+                             @CurrentUserEmail String email) {
         Order order = mapper.mapAlterDtoToOrder(dto);
         order.setId(orderId);
         order.setUserEmail(email);
