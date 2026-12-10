@@ -70,4 +70,8 @@ public class OrderService {
             throw new RuntimeException("Unable to save order due to exception",e);
         }
     }
+
+    public List<Order> findOrdersByEmail(String email) {
+        return repository.findAllByUserEmail(email);
+    }
 }
