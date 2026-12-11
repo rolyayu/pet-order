@@ -1,12 +1,14 @@
 package org.rolyayu.orderservice.controllers;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.rolyayu.orderservice.base.annotations.CurrentUserEmail;
 import org.rolyayu.orderservice.domain.Order;
 import org.rolyayu.orderservice.dto.AlterOrderDto;
 import org.rolyayu.orderservice.mapper.OrderMapper;
 import org.rolyayu.orderservice.service.OrderService;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,9 +20,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/orders")
+@PreAuthorize("hasRole('CUSTOMER')")
 public class OrderController {
 
     private final OrderMapper mapper;
