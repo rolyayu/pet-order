@@ -1,4 +1,4 @@
-package org.rolyayu.orderservice.security;
+package org.rolyayu.gateway.security;
 
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.core.GrantedAuthority;
