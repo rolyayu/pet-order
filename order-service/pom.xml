@@ -50,6 +50,12 @@
         </dependency>
 
         <dependency>
+            <groupId>org.rolyayu</groupId>
+            <artifactId>shared</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+
+        <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
