@@ -2,6 +2,7 @@ package org.rolyayu.orderservice.dto;
 
 import lombok.Getter;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Getter
@@ -11,6 +12,6 @@ public class AlterOrderDto {
     @Getter
     public static class Good {
         private String art;
-        private int quantity;
+        private BigDecimal quantity;
     }
 }

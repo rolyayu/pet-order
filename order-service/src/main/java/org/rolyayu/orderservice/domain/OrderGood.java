@@ -1,11 +1,10 @@
 package org.rolyayu.orderservice.domain;
 
 import jakarta.persistence.Embeddable;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.math.BigDecimal;
 
 @Getter
 @Setter
@@ -13,5 +12,5 @@ import lombok.Setter;
 public class OrderGood {
     private String art;
 
-    private int quantity;
+    private BigDecimal quantity;
 }
