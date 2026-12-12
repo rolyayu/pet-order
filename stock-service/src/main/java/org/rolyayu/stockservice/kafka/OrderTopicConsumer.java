@@ -1,8 +1,10 @@
 package org.rolyayu.stockservice.kafka;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.rolyayu.orderservice.orders.OrderCreatedEvent;
 import org.rolyayu.orderservice.orders.OrderUpdatedEvent;
+import org.rolyayu.stockservice.service.ProductService;
 import org.springframework.kafka.annotation.BackOff;
 import org.springframework.kafka.annotation.DltHandler;
 import org.springframework.kafka.annotation.KafkaHandler;
@@ -16,6 +18,7 @@ import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 @RetryableTopic(
         attempts = "4",
         backOff = @BackOff(delay = 2000,multiplier = 2),
@@ -23,8 +26,10 @@ import org.springframework.stereotype.Service;
         numPartitions = "3",
         replicationFactor = "2"
 )
-@KafkaListener(groupId = "${spring.kafka.consumer.group-id}", topics = "${spring.kafka.topic.name}")
+@KafkaListener(groupId = "${spring.kafka.consumer.group-id}", topics = "${spring.kafka.topics.order_create_update_topic}")
 public class OrderTopicConsumer {
+
+    private final ProductService service;
 
     @KafkaHandler
     private void handleCreatedEvent(
