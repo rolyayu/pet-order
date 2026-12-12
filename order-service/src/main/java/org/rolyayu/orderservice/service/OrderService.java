@@ -23,7 +23,7 @@ import java.util.List;
 public class OrderService {
     private final OrderRepository repository;
     private final KafkaTemplate<String,Object> template;
-    private final NewTopic orderTopic;
+    private final NewTopic orderChangedTopic;
     private final OrderMapper mapper;
 
     public String saveOrder(Order order) {
@@ -33,7 +33,7 @@ public class OrderService {
             OrderCreatedEvent createdEvent = mapper.mapOrderToCreatedEvent(saved);
             log.info("Sending OrderCreatedEvent for order {}...", saved.getId());
             Message<OrderCreatedEvent> message = MessageBuilder.withPayload(createdEvent)
-                    .setHeader(KafkaHeaders.TOPIC,orderTopic.name())
+                    .setHeader(KafkaHeaders.TOPIC,orderChangedTopic.name())
                     .setHeader(KafkaHeaders.KEY,saved.getId())
                     .build();
             template.send(message);
@@ -59,7 +59,7 @@ public class OrderService {
             Order saved = repository.save(found);
             OrderUpdatedEvent orderUpdateEvent = mapper.mapOrderToUpdatedEvent(saved);
             Message<OrderUpdatedEvent> message = MessageBuilder.withPayload(orderUpdateEvent)
-                    .setHeader(KafkaHeaders.TOPIC, orderTopic.name())
+                    .setHeader(KafkaHeaders.TOPIC, orderChangedTopic.name())
                     .setHeader(KafkaHeaders.KEY, saved.getId())
                     .build();
             log.info("Sending OrderUpdatedEvent for order {}...", saved.getId());
