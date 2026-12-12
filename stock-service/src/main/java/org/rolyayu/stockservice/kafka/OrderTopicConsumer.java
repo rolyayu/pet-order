@@ -1,8 +1,14 @@
 package org.rolyayu.stockservice.kafka;
 
 import lombok.extern.slf4j.Slf4j;
-import org.rolyayu.orderservice.orders.Order;
+import org.rolyayu.orderservice.orders.OrderCreatedEvent;
+import org.rolyayu.orderservice.orders.OrderUpdatedEvent;
+import org.springframework.kafka.annotation.BackOff;
+import org.springframework.kafka.annotation.DltHandler;
+import org.springframework.kafka.annotation.KafkaHandler;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.annotation.RetryableTopic;
+import org.springframework.kafka.retrytopic.DltStrategy;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.messaging.handler.annotation.Payload;
@@ -10,13 +16,37 @@ import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service
+@RetryableTopic(
+        attempts = "4",
+        backOff = @BackOff(delay = 2000,multiplier = 2),
+        dltStrategy = DltStrategy.FAIL_ON_ERROR,
+        numPartitions = "3",
+        replicationFactor = "2"
+)
+@KafkaListener(groupId = "${spring.kafka.consumer.group-id}", topics = "${spring.kafka.topic.name}")
 public class OrderTopicConsumer {
 
-    @KafkaListener(groupId = "${spring.kafka.consumer.group-id}", topics = "${spring.kafka.topic.name}")
-    private void consume(
-            @Payload Order order,
+    @KafkaHandler
+    private void handleCreatedEvent(
+            @Payload OrderCreatedEvent order,
             @Header(KafkaHeaders.RECEIVED_PARTITION) String partition
             ) {
-       log.info("ORder {} partition {}", order, partition);
+       log.info("CreatedOrderEvent {} partition {}", order, partition);
+    }
+
+    @KafkaHandler
+    private void handleUpdatedEvent(
+            @Payload OrderUpdatedEvent order,
+            @Header(KafkaHeaders.RECEIVED_PARTITION) String partition
+    ) {
+        log.info("UpdatedOrderEvent {} partition {}", order, partition);
+    }
+
+    @DltHandler
+    private void handleDtlCreated(
+            @Payload OrderCreatedEvent order,
+            @Header(value = KafkaHeaders.DLT_EXCEPTION_MESSAGE,required = false) String exceptionMessage,
+            @Header(value = KafkaHeaders.DLT_ORIGINAL_TOPIC, required = false) String originalTopic) {
+        log.info("Order {} from dlt topic {} with message: {}", order, originalTopic,exceptionMessage);
     }
 }
