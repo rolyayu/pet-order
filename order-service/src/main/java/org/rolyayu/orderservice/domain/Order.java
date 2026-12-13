@@ -1,6 +1,7 @@
 package org.rolyayu.orderservice.domain;
 
 import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -27,12 +28,15 @@ public class Order {
     @Id
     private String id = UUID.randomUUID().toString();
 
+    @Column(name = "user_email", nullable = false)
     private String userEmail;
 
     @CreationTimestamp
+    @Column(name = "created_at")
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
     @ElementCollection
@@ -40,5 +44,6 @@ public class Order {
     private Set<OrderGood> goods = new HashSet<>();
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "status")
     private OrderStatus status;
 }
