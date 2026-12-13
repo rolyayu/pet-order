@@ -1,6 +1,7 @@
 package org.rolyayu.stockservice.domain;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -27,6 +28,7 @@ public class Product {
     private String art;
 
     @CreationTimestamp
+    @Column(name = "created_at")
     private LocalDateTime createdAt;
 
     @Generated
@@ -34,6 +36,7 @@ public class Product {
     private BigDecimal quantity;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "quantity_type")
     private ProductQuantityType quantityType;
 
     @Setter(AccessLevel.PRIVATE)
