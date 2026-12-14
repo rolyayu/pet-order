@@ -10,6 +10,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
@@ -25,6 +26,7 @@ import java.time.LocalDateTime;
 @Table(name = "products")
 public class Product {
     @Id
+    @EqualsAndHashCode.Include
     private String art;
 
     @CreationTimestamp
