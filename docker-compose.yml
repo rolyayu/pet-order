@@ -117,6 +117,8 @@ services:
       SCHEMA_REGISTRY_LISTENERS: http://0.0.0.0:8081
     networks:
       - microservice_net
+    volumes:
+      - schema_registry_data:/etc/schema-registry
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.3.2
@@ -129,6 +131,8 @@ services:
     restart: always
     networks:
       - microservice_net
+    volumes:
+      - keycloak_data:/opt/keycloak/data
 
   postgres:
     image: postgres:17
@@ -193,6 +197,8 @@ volumes:
   kafka2_data:
   kafka3_data:
   pg_data:
+  keycloak_data:
+  schema_registry_data:
 
 networks:
   microservice_net:
