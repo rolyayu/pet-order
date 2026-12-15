@@ -16,6 +16,7 @@ import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.annotation.RetryableTopic;
 import org.springframework.kafka.retrytopic.DltStrategy;
 import org.springframework.kafka.support.KafkaHeaders;
+import org.springframework.kafka.support.serializer.DeserializationException;
 import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Service;
@@ -33,7 +34,7 @@ import java.util.stream.Collectors;
         dltStrategy = DltStrategy.FAIL_ON_ERROR,
         numPartitions = "3",
         replicationFactor = "2",
-        exclude = {RuntimeException.class}
+        exclude = {RuntimeException.class, DeserializationException.class}
 )
 @KafkaListener(groupId = "${spring.kafka.consumer.group-id}", topics = "${spring.kafka.topics.order_create_update_topic}")
 public class OrderTopicConsumer {
