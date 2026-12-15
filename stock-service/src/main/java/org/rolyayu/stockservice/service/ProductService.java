@@ -9,6 +9,7 @@ import org.rolyayu.stockservice.domain.dictionaries.QuantityTypes;
 import org.rolyayu.stockservice.exceptions.IncorrectQuantityTypesException;
 import org.rolyayu.stockservice.exceptions.NotEnoughProductsException;
 import org.rolyayu.stockservice.exceptions.ProductsNotFoundException;
+import org.rolyayu.stockservice.exceptions.ReserveException;
 import org.rolyayu.stockservice.repo.ProductRepository;
 import org.rolyayu.stockservice.repo.QuantityTypesRepository;
 import org.springframework.stereotype.Service;
@@ -45,7 +46,7 @@ public class ProductService {
 
     //TODO think of optimisation ways. maybe butch request is suitable
     @Transactional
-    public void reserveProducts(Map<String, BigDecimal> artsWithQuantity, String orderId) throws NotEnoughProductsException, ProductsNotFoundException, IncorrectQuantityTypesException {
+    public void reserveProducts(Map<String, BigDecimal> artsWithQuantity, String orderId) throws ReserveException {
 
         log.info("Start processing order {} with ART:QUANTITY map : {}",orderId,artsWithQuantity);
 

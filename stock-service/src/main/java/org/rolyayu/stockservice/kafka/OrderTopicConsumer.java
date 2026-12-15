@@ -8,6 +8,7 @@ import org.rolyayu.orderservice.orders.OrderUpdatedEvent;
 import org.rolyayu.stockservice.exceptions.IncorrectQuantityTypesException;
 import org.rolyayu.stockservice.exceptions.NotEnoughProductsException;
 import org.rolyayu.stockservice.exceptions.ProductsNotFoundException;
+import org.rolyayu.stockservice.exceptions.ReserveException;
 import org.rolyayu.stockservice.service.ProductService;
 import org.springframework.kafka.annotation.BackOff;
 import org.springframework.kafka.annotation.DltHandler;
@@ -49,11 +50,7 @@ public class OrderTopicConsumer {
         // TODO send respective events
         try {
             service.reserveProducts(artsWithQuantity, String.valueOf(order.getId()));
-        } catch (NotEnoughProductsException e) {
-            throw new RuntimeException(e);
-        } catch (ProductsNotFoundException e) {
-            throw new RuntimeException(e);
-        } catch (IncorrectQuantityTypesException e) {
+        } catch (ReserveException e) {
             throw new RuntimeException(e);
         }
 

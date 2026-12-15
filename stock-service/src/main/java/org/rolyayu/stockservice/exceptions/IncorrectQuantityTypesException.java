@@ -5,6 +5,11 @@ import lombok.RequiredArgsConstructor;
 import java.util.Collection;
 
 @RequiredArgsConstructor
-public class IncorrectQuantityTypesException extends Exception {
+public class IncorrectQuantityTypesException extends ReserveException {
     private final Collection<String> arts;
+
+    @Override
+    public String formatMessage() {
+        return "";
+    }
 }
