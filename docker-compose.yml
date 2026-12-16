@@ -153,6 +153,16 @@ services:
     networks:
       - microservice_net
 
+  grafana:
+    container_name: grafana
+    image: grafana/otel-lgtm:0.43.0
+    ports:
+      - '3000:3000'
+      - '4317:4317'
+      - '4318:4318'
+    networks:
+      - microservice_net
+
   config-service:
     build:
       context: ./config-service
