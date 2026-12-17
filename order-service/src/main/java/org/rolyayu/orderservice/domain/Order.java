@@ -12,6 +12,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.Cache;
+import org.hibernate.annotations.CacheConcurrencyStrategy;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -24,6 +26,7 @@ import java.util.UUID;
 @Setter
 @Getter
 @Table(name = "orders")
+@Cache(region = "default-query-results-region", usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE)
 public class Order {
     @Id
     private String id = UUID.randomUUID().toString();
@@ -40,6 +43,7 @@ public class Order {
     private LocalDateTime updatedAt;
 
     @ElementCollection
+    @Cache(region = "default-query-results-region", usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE)
     @CollectionTable(name = "order_goods", joinColumns = @JoinColumn(name = "order_id"), foreignKey = @ForeignKey(name = "order_goods_fk"))
     private Set<OrderGood> goods = new HashSet<>();
 
