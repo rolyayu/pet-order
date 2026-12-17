@@ -9,10 +9,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.Cache;
+import org.hibernate.annotations.CacheConcurrencyStrategy;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.Generated;
@@ -24,6 +25,7 @@ import java.time.LocalDateTime;
 @Setter
 @Getter
 @Table(name = "products")
+@Cache(usage = CacheConcurrencyStrategy.TRANSACTIONAL)
 public class Product {
     @Id
     @EqualsAndHashCode.Include
@@ -41,13 +43,7 @@ public class Product {
     @Column(name = "quantity_type")
     private ProductQuantityType quantityType;
 
-    @Setter(AccessLevel.PRIVATE)
     @OneToOne(cascade = {CascadeType.REMOVE, CascadeType.MERGE, CascadeType.REFRESH})
     @JoinColumn(name = "product_desc_id", referencedColumnName = "id",nullable = false)
     private ProductBaseDescription productDesc;
-
-    public void setDescription(ProductBaseDescription description) {
-        this.setProductDesc(description);
-        description.setProduct(this);
-    }
 }
