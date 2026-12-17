@@ -28,7 +28,7 @@ public class ProductMapper {
 
     public Product mapDtoToProduct(AlterProductDto dto) {
         Product product = new Product();
-        product.setDescription(this.mapDescDtoToDesc(dto.desc()));
+        product.setProductDesc(this.mapDescDtoToDesc(dto.desc()));
         product.setArt(dto.art());
         product.setQuantityType(dto.quantityType());
         product.setQuantity(BigDecimal.ZERO);
