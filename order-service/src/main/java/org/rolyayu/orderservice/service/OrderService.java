@@ -72,6 +72,7 @@ public class OrderService {
     }
 
     public List<Order> findOrdersByEmail(String email) {
+        log.info("Fetching all orders for user with email {}",email);
         return repository.findAllByUserEmail(email);
     }
 }
