@@ -12,6 +12,8 @@ import org.rolyayu.stockservice.exceptions.ProductsNotFoundException;
 import org.rolyayu.stockservice.exceptions.ReserveException;
 import org.rolyayu.stockservice.repo.ProductRepository;
 import org.rolyayu.stockservice.repo.QuantityTypesRepository;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -26,9 +28,15 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class ProductService {
+    private final static int PRODUCT_PAGE_SIZE = 50;
     private final ProductRepository productRepository;
 
     private final QuantityTypesRepository quantityTypesRepository;
+
+    public List<Product> findAllProds(int page) {
+        PageRequest pageRequest = PageRequest.of(page, PRODUCT_PAGE_SIZE, Sort.by("productDesc.displayName").ascending());
+        return productRepository.findAll(pageRequest).getContent();
+    }
 
     public Product saveProduct(Product product) {
         boolean exists = productRepository.existsById(product.getArt());
